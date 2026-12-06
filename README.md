@@ -97,7 +97,7 @@ only optional **manual overrides**:
 | `aang_app.py` | The show: hands-free conversation loop, self-echo filter, per-turn face self-heal, hotkeys, trigger phrases, ~2-min reconnect retry. |
 | `aang/furhat.py` | Synchronous Furhat **Realtime API** client (WebSocket + helpers, audio speak, reconnect). |
 | `aang/persona.py` | Aang's two system prompts (young monk / Avatar State) and all his lines. |
-| `aang/brain.py` | Pluggable LLM brain — Groq (default), Anthropic, or canned fallback; emits `[CALM]`/`[AVATAR]` tags for self-switching. |
+| `aang/brain.py` | LLM brain — Groq (default) or a canned fallback; emits `[CALM]`/`[AVATAR]` tags for self-switching. |
 | `aang/avatar_state.py` | The Avatar State choreography (face swap, LED glow, head-rise, glare, wind, auto-return). |
 | `aang/avatar_voice_fx.py` | The **deep voice**: `edge-tts` rendered with the engine's pitch dropped (~-30Hz), dry — no reverb, no layered copies — served to the robot over HTTP. |
 | `aang/lan_audio.py` | One HTTP server that serves the robot all LAN audio from a single directory/port — the committed Avatar-State wind (`whoosh.wav`) and the rendered deep voice. |
@@ -112,7 +112,7 @@ Everything is an env var (see `.env.example`) — no code edits needed:
 - **Different face/voice?** Set `AANG_FACE` / `AANG_FACE_AVATAR` / `AANG_VOICE` /
   `AANG_VOICE_AVATAR` to faces/voices already installed on the robot.
 - **Different robot?** Set `FURHAT_HOST`.
-- **Different brain?** `AANG_BRAIN=anthropic` (+ `ANTHROPIC_API_KEY`), or `AANG_MODEL=...`.
+- **Different brain?** `AANG_MODEL=...` picks another Groq model; `AANG_BRAIN=none` runs on canned lines only.
 - **Deep Avatar voice on/off?** `AANG_AVATAR_FX=1` (default) renders the deep voice from
   this PC; `AANG_AVATAR_FX=0` uses the robot's native deep voice (`AANG_VOICE_AVATAR`).
   Pick the edge-tts voice with `AANG_FX_VOICE` (default `en-US-ChristopherNeural`). The
@@ -179,4 +179,5 @@ deep voice · numpy + PIL for the wind SFX and the baked face texture.
 MIT — see [LICENSE](LICENSE). This is a non-commercial, educational **fan project**:
 *Avatar: The Last Airbender*, Aang, and related names and likenesses belong to their
 respective rights holders (Nickelodeon / Paramount), and this project is not affiliated
-with or endorsed by them.
+with or endorsed by them. The Furhat stock textures under `face/` (and inside the
+released `Aang.zip`) belong to Furhat Robotics and are not covered by the MIT license.
