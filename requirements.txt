@@ -1,0 +1,7 @@
+websocket-client
+requests
+edge-tts
+pydub
+imageio-ffmpeg
+numpy
+Pillow
